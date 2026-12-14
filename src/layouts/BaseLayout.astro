@@ -40,6 +40,20 @@ const {
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
     <slot name="head" />
     <title>{title}</title>
+    <!-- Cloudflare Web Analytics – tylko na medi3.pl i www.medi3.pl (nie lokalnie i nie na portal/prima/admin.medi3.pl,
+         które mają własny skrypt w projekcie medi3-test). Bez cookies i danych osobowych – nie wymaga zgody w banerze.
+         Token witryny z panelu Cloudflare jest publiczny (i tak widać go w kodzie strony). -->
+    <script is:inline>
+      (function() {
+        var HOSTY = ["medi3.pl", "www.medi3.pl"];
+        if (HOSTY.indexOf(location.hostname) === -1) return;
+        var s = document.createElement("script");
+        s.type = "module";
+        s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+        s.setAttribute("data-cf-beacon", JSON.stringify({ token: "81277d53b41b47598c3b7b40a83f4a8a" }));
+        document.head.appendChild(s);
+      })();
+    </script>
     <!-- Ustawia tryb PRZED renderowaniem, bez flashowania. Domyślnie jasny. -->
     <script is:inline>
       (function() {
