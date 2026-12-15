@@ -2,7 +2,7 @@
 // Pomijamy strony ukryte przed wyszukiwarkami (noindex) i przekierowania na portal.
 import type { APIRoute } from 'astro';
 
-const SKIP = new Set(['404', 'dla-zespolu', 'zapisy-warsztaty']);
+const SKIP = new Set(['404', 'dla-zespolu', 'zapisy-warsztaty', 'szkolarodzeniazapisy']);
 const pages = Object.keys(import.meta.glob('./**/*.astro'))
   .map(f => f.replace(/^\.\//, '').replace(/\.astro$/, '').replace(/(^|\/)index$/, ''))
   .filter(p => !SKIP.has(p) && !p.includes('['))
